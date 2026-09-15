@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/sentinel.db
+incident_report.md
+test_mitre.py

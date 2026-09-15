@@ -1,0 +1,42 @@
+{
+  "T1110": {
+    "name": "Brute Force",
+    "description": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+    "keywords": ["brute force", "failed password", "failed login", "credential stuffing", "password guessing"]
+  },
+  "T1078": {
+    "name": "Valid Accounts",
+    "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.",
+    "keywords": ["accepted password", "successful login", "valid account", "compromised credential"]
+  },
+  "T1548": {
+    "name": "Abuse Elevation Control Mechanism",
+    "description": "Adversaries may circumvent mechanisms designed to control elevated privileges to gain higher-level permissions.",
+    "keywords": ["privilege escalation", "sudo", "usermod", "useradd", "sudoers"]
+  },
+  "T1046": {
+    "name": "Network Service Discovery",
+    "description": "Adversaries may attempt to get a listing of services running on remote hosts and local network infrastructure devices, including those that may be vulnerable to remote software exploitation.",
+    "keywords": ["port scan", "deny tcp", "probed", "distinct destination ports"]
+  },
+  "T1041": {
+    "name": "Exfiltration Over C2 Channel",
+    "description": "Adversaries may steal data by exfiltrating it over an existing command and control channel.",
+    "keywords": ["data exfiltration", "outbound transfer", "large transfer", "external host"]
+  },
+  "T1195": {
+    "name": "Supply Chain Compromise",
+    "description": "Adversaries may manipulate products or product delivery mechanisms prior to receipt by a final consumer for the purpose of data or system compromise.",
+    "keywords": ["vulnerable dependency", "outdated package", "below security baseline"]
+  },
+  "T1552": {
+    "name": "Unsecured Credentials",
+    "description": "Adversaries may search compromised systems to find and obtain insecurely stored credentials.",
+    "keywords": ["hardcoded secret", "hardcoded password", "api key", "credential in source"]
+  },
+  "T1190": {
+    "name": "Exploit Public-Facing Application",
+    "description": "Adversaries may attempt to exploit a weakness in an Internet-facing host or system to initially access a network.",
+    "keywords": ["sql injection", "sql concat", "injection risk", "cwe-89"]
+  }
+}

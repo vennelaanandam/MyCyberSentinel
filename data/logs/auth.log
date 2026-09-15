@@ -1,0 +1,10 @@
+2026-07-17T02:14:01 sshd[1122]: Accepted publickey for admin from 10.0.0.5 port 51422 ssh2
+2026-07-17T03:02:10 sshd[2201]: Failed password for root from 185.220.101.7 port 44210 ssh2
+2026-07-17T03:02:12 sshd[2202]: Failed password for root from 185.220.101.7 port 44212 ssh2
+2026-07-17T03:02:14 sshd[2203]: Failed password for root from 185.220.101.7 port 44215 ssh2
+2026-07-17T03:02:16 sshd[2204]: Failed password for root from 185.220.101.7 port 44219 ssh2
+2026-07-17T03:02:19 sshd[2205]: Failed password for admin from 185.220.101.7 port 44223 ssh2
+2026-07-17T03:02:33 sshd[2209]: Accepted password for administrator from 185.220.101.7 port 44240 ssh2
+2026-07-17T03:02:35 sudo[2210]: administrator : TTY=pts/0 ; PWD=/home/administrator ; USER=root ; COMMAND=/bin/bash
+2026-07-17T03:03:01 sudo[2214]: administrator : TTY=pts/0 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/useradd -m -s /bin/bash svc_backup
+2026-07-17T03:03:22 sudo[2216]: administrator : TTY=pts/0 ; PWD=/root ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo svc_backup
