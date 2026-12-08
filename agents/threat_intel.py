@@ -129,3 +129,17 @@ def _synthesize(label: str, matches: list[tuple[dict[str, Any], float]]) -> str:
             f"  - {d['id']} (CVSS {d['cvss']}, {d['severity']}, relevance={score:.2f}): {d['summary']}"
         )
     return "\n".join(lines)
+_log_only_run = run
+
+def run(state):
+    result = _log_only_run(state)
+    retriever = TfidfRetriever(_load_cves(state["cve_kb_path"]))
+    findings = state.get("vuln_findings", [])
+    for f in findings:
+        found = retriever.retrieve(f"{f['type']} {f['description']}", k=1)
+        result["threat_matches"].append({
+            "finding_type": f["type"],
+            "matched_cves": [d["id"] for d, score in found],
+        })
+    result["trace"].append(f"[Threat Intel] also checked {len(findings)} code finding(s).")
+    return result

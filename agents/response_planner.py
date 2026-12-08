@@ -127,3 +127,21 @@ def run(state: AgentState) -> dict[str, Any]:
     )
 
     return {"incident_plan": plan, "overall_severity": severity, "trace": [trace]}
+
+_log_only_run = run
+
+def run(state):
+    result = _log_only_run(state)
+    findings = state.get("vuln_findings", [])
+    actions = []
+    for f in findings:
+        action = f"Fix {f['type']} in {f['component']} (ATT&CK: {', '.join(f['mitre_techniques'])})"
+        if action not in actions:
+            actions.append(action)
+    plan = result["incident_plan"]
+    plan["immediate_containment_actions"] += actions
+    plan["executive_summary"] += f" The code scan also found {len(findings)} weakness(es) to fix."
+    if findings and plan["overall_severity"] == "INFO":
+        plan["overall_severity"] = result["overall_severity"] = "HIGH"
+    result["trace"].append(f"[Response Planner] added {len(actions)} code fix action(s).")
+    return result
