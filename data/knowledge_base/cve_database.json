@@ -25,8 +25,8 @@
   },
   {
     "id": "CVE-2018-18074",
-    "cvss": 5.9,
-    "severity": "MEDIUM",
+    "cvss": 7.5,
+    "severity": "HIGH",
     "summary": "python-requests before 2.20.0 can leak the Authorization header on an https-to-http redirect to the same hostname.",
     "affected_software": ["requests"],
     "keywords": ["requests", "credential leak", "redirect", "exfiltration"]
