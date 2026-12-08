@@ -1,10 +1,10 @@
-\# MyCyberSentinel
+﻿\# MyCyberSentinel
 
 
 
 A multi-agent agentic security pipeline built with LangGraph. Five specialized
 
-agents concurrently analyze logs and source code, retrieve relevant CVEs,
+agents analyze logs and source code, retrieve relevant CVEs,
 
 map findings to MITRE ATT\&CK techniques, and produce a prioritized incident
 
@@ -52,47 +52,22 @@ response plan — with cross-run persistence that escalates repeat offenders.
 
 | \*\*Vuln Scanner\*\* | Statically scans `requirements.txt`, `Dockerfile`, and source files for vulnerable dependencies, hardcoded secrets (with an entropy heuristic), and SQL injection patterns. |
 
-| \*\*Threat Intel\*\* | TF-IDF retrieval over a CVE knowledge base. Cross-references each finding against real CVEs. Escalates findings involving known repeat-offender IPs. |
+| \*\*Threat Intel\*\* | TF-IDF retrieval over a CVE knowledge base. Cross-references each finding against real CVEs. Flags findings involving known repeat-offender IPs. |
 
 | \*\*MITRE Mapper\*\* | Hybrid matcher (TF-IDF + normalized exact-keyword) maps every finding to MITRE ATT\&CK technique IDs. |
 
-| \*\*Response Planner\*\* | Synthesizes a prioritized action plan. Containment actions cite the ATT\&CK techniques they address. Repeat offenders trigger a "permanent block" recommendation and bump overall severity. |
+| \*\*Response Planner\*\* | Synthesizes a prioritized action plan. Containment actions cite the ATT\&CK techniques they address. Repeat offenders are called out in the plan. |
 
 
 
 \## What makes this different
 
-
-
-\- \*\*Real fan-out/fan-in graph.\*\* Log Monitor and Vuln Scanner read independent
-
-&#x20; data sources and run concurrently. Threat Intel waits for both before running.
-
-\- \*\*Cross-run persistence.\*\* Every detected event is written to SQLite. Queries
-
-&#x20; use `COUNT(DISTINCT run\_ts)` to detect IPs seen across multiple runs — a
-
-&#x20; signal no single-run pipeline can produce.
-
-\- \*\*Escalating response policy.\*\* Repeat-offender IPs trigger permanent-block
-
-&#x20; recommendations, and the overall severity is bumped one level.
-
-\- \*\*Hybrid MITRE matching.\*\* TF-IDF alone misses obvious matches when
-
-&#x20; vocabulary differs (`privilege-escalation` vs `privilege escalation`). A
-
-&#x20; normalized exact-keyword matcher catches those cases deterministically.
-
-\- \*\*Entropy-based secret detection.\*\* Beyond regex, the scanner computes
-
-&#x20; Shannon entropy per character to distinguish real high-entropy secrets from
-
-&#x20; short dictionary words.
-
-
-
-\## Running it
+- **Fan-out/fan-in graph.** Log Monitor and Vuln Scanner run in parallel.
+- **History across runs.** Events are stored in SQLite. An IP seen attacking on more than one date is marked as a repeat offender.
+- **Response policy.** For a repeat offender, a brute-force compromise gets a permanent-block recommendation.
+- **MITRE ATT&CK mapping.** TF-IDF plus exact keyword matching.
+- **Secret detection.** Regex finds secrets; entropy helps rate severity in source files.
+## Running it
 
 
 
@@ -185,4 +160,5 @@ data/
 \- The mock knowledge bases are small by design; they demonstrate the RAG
 
 &#x20; mechanics, not production-scale threat intelligence.
+
 
