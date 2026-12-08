@@ -87,7 +87,7 @@ def _synthesize_summary(events: list[dict], repeat_offenders: list[str], severit
 
     n_crit = sum(1 for e in events if e["severity"] == "CRITICAL")
     repeat_note = (
-        f" {len(repeat_offenders)} source IP(s) have been observed in previous runs and are flagged as repeat offenders."
+        f" {len(repeat_offenders)} source IP(s) have been seen on more than one day and are flagged as repeat offenders."
         if repeat_offenders else ""
     )
     return (

@@ -111,12 +111,12 @@ def _persist_events(db_path: str, events: list[dict[str, Any]]) -> None:
 
 def _find_repeat_offenders(db_path: str) -> list[str]:
     """Return source IPs that have appeared in >= REPEAT_OFFENDER_THRESHOLD
-    distinct runs, using COUNT(DISTINCT run_ts) so multiple events from the
+    distinct runs, using COUNT(DISTINCT substr(event_ts, 1, 10)) so multiple events from the
     same IP in a single run don't inflate the count."""
     conn = sqlite3.connect(db_path)
     rows = conn.execute(
         """
-        SELECT source_ip, COUNT(DISTINCT run_ts) AS runs_seen
+        SELECT source_ip, COUNT(DISTINCT substr(event_ts, 1, 10)) AS runs_seen
         FROM events
         WHERE source_ip IS NOT NULL
         GROUP BY source_ip
