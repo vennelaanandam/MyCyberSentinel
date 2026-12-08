@@ -1,6 +1,6 @@
 [
   {
-    "id": "CVE-2022-40023",
+    "id": "ADVISORY-SSH-BRUTE-FORCE",
     "cvss": 7.5,
     "severity": "HIGH",
     "summary": "General advisory: repeated failed SSH authentication attempts followed by a successful login from the same source is a documented credential-stuffing / brute-force compromise indicator.",
@@ -24,10 +24,10 @@
     "keywords": ["ssh", "remote code execution", "port scan", "ssh-agent"]
   },
   {
-    "id": "CVE-2019-11324",
+    "id": "CVE-2018-18074",
     "cvss": 5.9,
     "severity": "MEDIUM",
-    "summary": "python-requests before 2.20.0 sends certificate verification-relevant headers to incorrect host during redirect, exposing credentials.",
+    "summary": "python-requests before 2.20.0 can leak the Authorization header on an https-to-http redirect to the same hostname.",
     "affected_software": ["requests"],
     "keywords": ["requests", "credential leak", "redirect", "exfiltration"]
   },
